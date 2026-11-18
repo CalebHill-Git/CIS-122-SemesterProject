@@ -4,15 +4,24 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public PlayerState currentState;
+    public PlayerIdleState idleState;
+    public PlayerJumpState jumpState;
+    public PlayerMoveState moveState;
+    public PlayerCrouchState crouchState;
+    public PlayerSlideState slideState;
+
+
     [Header("components")]
     public Rigidbody2D rb;                                                //defines the rigidbody
     public PlayerInput playerInput;
     public Animator anim;
+    public CapsuleCollider2D playerCollider;
 
     //Inputs
     public Vector2 moveInput;
-    private bool jumpPressed;
-    private bool jumpReleased;
+    public bool jumpPressed;
+    public bool jumpReleased;
 
 
     [Header("movement variables")]
@@ -29,63 +38,91 @@ public class PlayerMovement : MonoBehaviour
     public Transform groundCheck;
     public float groundCheckRadius;
     public LayerMask groundLayer;
-    private bool isGrounded;
+    public bool isGrounded;
 
 
+    [Header("Crouch Check")]
+    public Transform headCheck;
+    public float headCheckRadius = .15f;
+
+
+
+    [Header("Slide Settings")]
+    public float slideDuration = .6f;
+    public float slideSpeed = 9;
+    public float slideStopDuration = .15f;
+
+    private bool isSliding;
+
+
+    public float slideHeight;
+    public Vector2 slideOffset;
+    public float normalHeight;
+    public Vector2 normalOffset;
+
+
+    private void Awake()
+    {
+        idleState = new PlayerIdleState(this);
+        jumpState = new PlayerJumpState(this);
+        moveState = new PlayerMoveState(this);
+        crouchState = new PlayerCrouchState(this);
+        slideState = new PlayerSlideState(this);
+    }
     private void Start()
     {
         rb.gravityScale = normalGravity;
+        ChangeState(idleState);
     }
     void Update()                                         //constantly invokes the functions in here
     {
-        HandleAnimations();
-        Flip();                                             //constantly invokes the flip function to have sprite direction work
+        currentState.Update();
 
+        HandleAnimations();
+
+        if (!isSliding)
+            Flip();                                             //constantly invokes the flip function to have sprite direction work
+
+ 
     }
     void FixedUpdate()                                    //aacuaully handles the movement
     {
-        ApplyVariableGravity();
+        currentState.FixedUpdate();
+
         GroundCheck();                                      //checks for the ground to see if jumping is valid yet
-        HandleMovement();
-        HandleJumping();
+ 
+    }
+    public void ChangeState(PlayerState newState)
+    {
+        if(currentState != null)
+            currentState.Exit();
 
+        currentState = newState;
+        currentState.Enter();
     }
 
-    private void HandleMovement()
+
+
+    public void SetColliderNormal()
     {
-        float targetSpeed = moveInput.x * speed;
-        rb.linearVelocity = new Vector2(targetSpeed, rb.linearVelocity.y);
+        playerCollider.size = new Vector2(playerCollider.size.x, normalHeight);
+        playerCollider.offset = normalOffset;
     }
-    private void HandleJumping()
+    public void SetColliderSlide()
     {
-        if (jumpPressed && isGrounded)
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-            jumpPressed = false;
-            jumpReleased = false;
-        }
-        if (jumpReleased)
-        {
-            if (rb.linearVelocity.y > 0)   //if still going up 
-            {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
-            }
-            jumpReleased = false;
-        }
+        playerCollider.size = new Vector2(playerCollider.size.x, slideHeight);
+        playerCollider.offset = slideOffset;
     }
 
     void HandleAnimations()
     {
-        anim.SetBool("isIdle", Mathf.Abs(moveInput.x) < .1f && isGrounded);
-        anim.SetBool("isWalking", Mathf.Abs(moveInput.x) > .1f && isGrounded);
-        anim.SetBool("isJumping", rb.linearVelocity.y > .1f);
+    
         anim.SetBool("isGrounded", isGrounded);
         anim.SetFloat("yVelocity", rb.linearVelocity.y);
 
     }
 
-
-    void ApplyVariableGravity()
+    public void ApplyVariableGravity()
     {
         if (rb.linearVelocity.y < -0.1f)          //falling
         {
@@ -101,10 +138,17 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    void GroundCheck()                                    //makes a circle that is attached to the player to see if the ground is in the circle
+    public void GroundCheck()                                    //makes a circle that is attached to the player to see if the ground is in the circle
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
     }
+
+    public bool CheckForCeiling()
+    {
+        return Physics2D.OverlapCircle(headCheck.position, headCheckRadius, groundLayer);
+    }
+
+
 
     void Flip()                                                     //function that makes the player sprite face the direction of movement
     {
@@ -125,7 +169,7 @@ public class PlayerMovement : MonoBehaviour
     {
         moveInput = value.Get<Vector2>();
     }
-    public void OnJump(InputValue value)                //doesnt do anything to x axis and applies jumpforce to y
+    public void OnJump(InputValue value)                
     {
         if (value.isPressed)
         {
@@ -141,6 +185,9 @@ public class PlayerMovement : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(headCheck.position, headCheckRadius);
     }
 }
 
