@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
-public class playerwerk : MonoBehaviour
+public class PlayerWerk : MonoBehaviour
 {
     [Header("components")]
-    public Rigidbody2D rb;                  //defines the rigidbody
+    public Rigidbody2D rb;
     public PlayerInput playerInput;
     public Animator anim;
-    private SpellInventory inventory;       //reads the spell List to see what the player can do
 
     //Inputs
     public Vector2 moveInput;
@@ -15,10 +15,10 @@ public class playerwerk : MonoBehaviour
     private bool jumpReleased;
 
     [Header("movement variables")]
-    public float speed;                     //left empty so it can be adjusted in the unity menus
+    public float speed;
     public float jumpForce;
     public float jumpCutMultiplier = .5f;
-    public int facingDirection = 1;         //auto facing right
+    public int facingDirection = 1;                                       //1 = facing right
     public float normalGravity;
     public float fallGravity;
     public float jumpGravity;
@@ -28,24 +28,34 @@ public class playerwerk : MonoBehaviour
     public float groundCheckRadius;
     public LayerMask groundLayer;
     private bool isGrounded;
-    private bool usedDoubleJump;            //true once the air jump has been spent
+
+    [Header("Attack")]
+    public GameObject sword;                                              //the Sword child object (drag it in)
+    public float attackDuration = 0.2f;                                   //how long the sword stays out
+    public float attackCooldown = 0.4f;                                   //time before you can swing again
+    private bool isAttacking;
+
+    private SpellInventory inventory;                                     //the player's spell list
+    private bool canDoubleJump;
 
     private void Start()
     {
+        if (facingDirection == 0) facingDirection = 1;                    //safety so the player never squashes to nothing
         rb.gravityScale = normalGravity;
-        inventory = GetComponent<SpellInventory>();   //finds the SpellInventory on the same object
+        inventory = GetComponent<SpellInventory>();
+        if (sword != null) sword.SetActive(false);                        //sword is hidden until you swing
     }
 
-    void Update()                           //constantly invokes the functions in here
+    void Update()
     {
         HandleAnimations();
-        Flip();                             //keeps sprite direction working
+        Flip();
     }
 
-    void FixedUpdate()                      //actually handles the movement
+    void FixedUpdate()
     {
         ApplyVariableGravity();
-        GroundCheck();                      //checks for the ground to see if jumping is valid
+        GroundCheck();
         HandleMovement();
         HandleJumping();
     }
@@ -58,29 +68,26 @@ public class playerwerk : MonoBehaviour
 
     private void HandleJumping()
     {
-        if (isGrounded && rb.linearVelocity.y <= 0.1f)
-        {
-            usedDoubleJump = false;         //landing gives the air jump back
-        }
-
         if (jumpPressed)
         {
-            if (isGrounded)                 //normal jump from the ground
+            if (isGrounded)                                               //normal jump
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                jumpReleased = false;
             }
-            else if (inventory != null && inventory.HasSpell("Double Jump") && !usedDoubleJump)
+            else if (canDoubleJump && inventory != null && inventory.HasSpell("Double Jump"))
             {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);   //air jump, only if the spell is in the List
-                usedDoubleJump = true;
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);   //double jump in the air
+                canDoubleJump = false;
+                jumpReleased = false;
+                Debug.Log("Double jump!");
             }
             jumpPressed = false;
-            jumpReleased = false;
         }
 
         if (jumpReleased)
         {
-            if (rb.linearVelocity.y > 0)    //if still going up
+            if (rb.linearVelocity.y > 0)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
             }
@@ -99,11 +106,11 @@ public class playerwerk : MonoBehaviour
 
     void ApplyVariableGravity()
     {
-        if (rb.linearVelocity.y < -0.1f)         //falling
+        if (rb.linearVelocity.y < -0.1f)
         {
             rb.gravityScale = fallGravity;
         }
-        else if (rb.linearVelocity.y > 0.1f)     //jumping
+        else if (rb.linearVelocity.y > 0.1f)
         {
             rb.gravityScale = jumpGravity;
         }
@@ -113,12 +120,13 @@ public class playerwerk : MonoBehaviour
         }
     }
 
-    void GroundCheck()                      //circle attached to the player to see if ground is inside it
+    void GroundCheck()
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        if (isGrounded) canDoubleJump = true;
     }
 
-    void Flip()                             //makes the sprite face the direction of movement
+    void Flip()
     {
         if (moveInput.x > 0.1f)
         {
@@ -128,15 +136,15 @@ public class playerwerk : MonoBehaviour
         {
             facingDirection = -1;
         }
-        transform.localScale = new Vector3(facingDirection, 1, 1);
+        transform.localScale = new Vector3(facingDirection, 1, 1);        //the sword is a child, so it flips with us
     }
 
-    public void OnMove(InputValue value)    //changes moveInput based on the Move input
+    public void OnMove(InputValue value)
     {
         moveInput = value.Get<Vector2>();
     }
 
-    public void OnJump(InputValue value)    //sets jump flags, release cuts the jump short
+    public void OnJump(InputValue value)
     {
         if (value.isPressed)
         {
@@ -149,17 +157,27 @@ public class playerwerk : MonoBehaviour
         }
     }
 
-    public void OnAttack(InputValue value)  //left click swings the sword
+    public void OnAttack(InputValue value)                                //input system message: left click / Enter
     {
-        if (value.isPressed)
+        if (value.isPressed && !isAttacking && sword != null)
         {
-            Debug.Log("Sword swing!");
-            anim.SetTrigger("attack");
+            StartCoroutine(Swing());
         }
+    }
+
+    IEnumerator Swing()
+    {
+        isAttacking = true;
+        sword.SetActive(true);                                            //show the sword + turn on its hitbox
+        yield return new WaitForSeconds(attackDuration);
+        sword.SetActive(false);                                           //hide it again
+        yield return new WaitForSeconds(attackCooldown);
+        isAttacking = false;
     }
 
     private void OnDrawGizmosSelected()
     {
+        if (groundCheck == null) return;
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
     }

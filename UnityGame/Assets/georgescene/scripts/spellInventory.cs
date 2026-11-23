@@ -23,9 +23,14 @@ public class SpellInventory : MonoBehaviour
         return spellSlots.Contains(spellName);
     }
 
+    public bool IsFull()                                       //the chest asks this before handing out an item
+    {
+        return spellSlots.Count >= maxSlots;
+    }
+
     public bool AddSpell(string spellName)                     //adds a spell if there is room and it isn't already equipped
     {
-        if (spellSlots.Count >= maxSlots)
+        if (IsFull())
         {
             Debug.Log("Slots full!");
             return false;
