@@ -2945,7 +2945,10 @@ MonoBehaviour:
   rb: {fileID: 1449826703}
   playerInput: {fileID: 1449826704}
   anim: {fileID: 55351947}
+  playerCollider: {fileID: 0}
   moveInput: {x: 0, y: 0}
+  jumpPressed: 0
+  jumpReleased: 0
   speed: 5
   jumpForce: 8
   jumpCutMultiplier: 0.5
@@ -2958,6 +2961,16 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  isGrounded: 0
+  headCheck: {fileID: 0}
+  headCheckRadius: 0.15
+  slideDuration: 0.6
+  slideSpeed: 9
+  slideStopDuration: 0.15
+  slideHeight: 0
+  slideOffset: {x: 0, y: 0}
+  normalHeight: 0
+  normalOffset: {x: 0, y: 0}
 --- !u!70 &1449826702
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

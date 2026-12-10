@@ -1,4 +1,5 @@
 
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +11,10 @@ public class PlayerMovement : MonoBehaviour
     public PlayerMoveState moveState;
     public PlayerCrouchState crouchState;
     public PlayerSlideState slideState;
+    public PlayerAttackState attackState;
+
+    [Header("core Components")]
+    public Combat combat;
 
 
     [Header("components")]
@@ -22,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     public Vector2 moveInput;
     public bool jumpPressed;
     public bool jumpReleased;
+    public bool attackPressed;
 
 
     [Header("movement variables")]
@@ -68,6 +74,7 @@ public class PlayerMovement : MonoBehaviour
         moveState = new PlayerMoveState(this);
         crouchState = new PlayerCrouchState(this);
         slideState = new PlayerSlideState(this);
+        attackState = new PlayerAttackState(this);
     }
     private void Start()
     {
@@ -83,18 +90,18 @@ public class PlayerMovement : MonoBehaviour
         if (!isSliding)
             Flip();                                             //constantly invokes the flip function to have sprite direction work
 
- 
+
     }
     void FixedUpdate()                                    //aacuaully handles the movement
     {
         currentState.FixedUpdate();
 
         GroundCheck();                                      //checks for the ground to see if jumping is valid yet
- 
+
     }
     public void ChangeState(PlayerState newState)
     {
-        if(currentState != null)
+        if (currentState != null)
             currentState.Exit();
 
         currentState = newState;
@@ -116,7 +123,7 @@ public class PlayerMovement : MonoBehaviour
 
     void HandleAnimations()
     {
-    
+
         anim.SetBool("isGrounded", isGrounded);
         anim.SetFloat("yVelocity", rb.linearVelocity.y);
 
@@ -163,13 +170,24 @@ public class PlayerMovement : MonoBehaviour
         transform.localScale = new Vector3(facingDirection, 1, 1);
     }
 
+    public void AttackAnimationFinished()
+    {
+        currentState.AttackAnimationFinished();
+    }
+
+
+    public void OnAttack(InputValue value)
+    {
+        attackPressed = value.isPressed;
+
+    }
 
 
     public void OnMove(InputValue value)                 //changes the value of moveinput based on the inputs in move
     {
         moveInput = value.Get<Vector2>();
     }
-    public void OnJump(InputValue value)                
+    public void OnJump(InputValue value)
     {
         if (value.isPressed)
         {
@@ -190,6 +208,7 @@ public class PlayerMovement : MonoBehaviour
         Gizmos.DrawWireSphere(headCheck.position, headCheckRadius);
     }
 }
+
 
 
 
