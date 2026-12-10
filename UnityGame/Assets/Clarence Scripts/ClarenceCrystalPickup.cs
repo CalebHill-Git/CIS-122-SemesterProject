@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CrystalPickup : MonoBehaviour
+public class ClarenceCrystalPickup : MonoBehaviour
 {
     public CrystalManager crystalManager;
 
