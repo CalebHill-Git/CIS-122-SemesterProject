@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerJumpState : PlayerState
+public class PlayerJumpState : PlayerState             //made by Caleb Hill
 {
     public PlayerJumpState(PlayerMovement player) : base(player) { }
 
@@ -15,14 +15,14 @@ public class PlayerJumpState : PlayerState
     }
 
 
-    public override void Update()
+    public override void Update()            
     {
         base.Update();
         if (player.isGrounded && rb.linearVelocity.y <= 0)
             player.ChangeState(player.idleState);
     }
 
-    public override void FixedUpdate()
+    public override void FixedUpdate()         //calls for the jump and applies the player specific gravity
     {
         base.FixedUpdate();
 
@@ -32,7 +32,7 @@ public class PlayerJumpState : PlayerState
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * player.jumpCutMultiplier);
             JumpReleased = false;
         }
-        float speed = player.speed;
+        float speed = player.speed;          //applies player momentem to the jump
         float targetSpeed = speed * MoveInput.x;
         rb.linearVelocity = new Vector2(targetSpeed, rb.linearVelocity.y);
     }
@@ -44,21 +44,3 @@ public class PlayerJumpState : PlayerState
         anim.SetBool("isJumping", false);
     }
 }
-/*
- *     private void HandleJumping()
-    {
-        if (jumpPressed && isGrounded)
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-            jumpPressed = false;
-            jumpReleased = false;
-        }
-        if (jumpReleased)
-        {
-            if (rb.linearVelocity.y > 0)   //if still going up 
-            {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
-            }
-            jumpReleased = false;
-        }
-    }*/

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerSlideState : PlayerState
+public class PlayerSlideState : PlayerState    //made by Caleb Hill
 {
     private float slideTimer;
     private float slideStopTimer;
@@ -16,7 +16,7 @@ public class PlayerSlideState : PlayerState
         slideStopTimer = 0;
 
         player.SetColliderSlide();
-        anim.SetBool("isSliding", true);
+        anim.SetBool("isSliding", true);             //slide plays once 
     }
 
     public override void Update()
@@ -25,7 +25,7 @@ public class PlayerSlideState : PlayerState
 
         if(slideTimer > 0)
         {
-            slideTimer -= Time.deltaTime;
+            slideTimer -= Time.deltaTime;        //sets timer for slide duration
         }
         else if(slideStopTimer <= 0)
         {
@@ -35,7 +35,7 @@ public class PlayerSlideState : PlayerState
         {
             slideStopTimer -= Time.deltaTime;
 
-            if(slideStopTimer <= 0)
+            if(slideStopTimer <= 0)        //keeps player crouching if head is blocked
             {
                 if(player.CheckForCeiling() || MoveInput.y <= -.1f)
                 {
@@ -53,7 +53,7 @@ public class PlayerSlideState : PlayerState
     {
         base.FixedUpdate();
 
-        if(slideTimer > 0)
+        if(slideTimer > 0)           //calls for the movement
         {
             rb.linearVelocity = new Vector2(player.slideSpeed * player.facingDirection, rb.linearVelocity.y);
         }

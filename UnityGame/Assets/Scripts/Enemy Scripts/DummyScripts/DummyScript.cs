@@ -1,12 +1,12 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class DummyScript : MonoBehaviour
+public class DummyScript : MonoBehaviour          //made by Caleb Hill
 {
     public Animator anim;
     public CHealth health;
 
-    [Header("Death FX")]
+    [Header("Death FX")]                      //settings for the parts of dead dummys
     [SerializeField] private GameObject[] deathParts;
     [SerializeField] private float spawnForce = 5;
     [SerializeField] private float torque = 5;
@@ -17,7 +17,7 @@ public class DummyScript : MonoBehaviour
         health.OnDamaged += HandleDamage;
         health.OnDeath += HandleDeath;
     }
-
+              // gets damaged by attacks
 
     private void OnDisable()
     {
@@ -32,7 +32,7 @@ public class DummyScript : MonoBehaviour
 
     void HandleDeath()
     {
-        foreach(GameObject prefab in deathParts)
+        foreach(GameObject prefab in deathParts)        //sets the velocity and spin on the parts apon death
         {
             Quaternion rotation = Quaternion.Euler(0, 0, Random.Range(.5f, 1)).normalized;
             GameObject part = Instantiate(prefab, transform.position, rotation);

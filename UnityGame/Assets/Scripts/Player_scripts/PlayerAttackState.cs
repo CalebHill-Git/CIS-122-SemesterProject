@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerAttackState : PlayerState
+public class PlayerAttackState : PlayerState            // made by Caleb Hill
 {
     public PlayerAttackState(PlayerMovement player) : base(player) { }
 
@@ -12,10 +12,10 @@ public class PlayerAttackState : PlayerState
         base.Enter();
 
         anim.SetBool("isAttacking", true);
-        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);  //when the state is called it plays the animation once
     }
 
-    public override void AnimationFinished()
+    public override void AnimationFinished()      //goes to idle or walk and gets called by an event at the end of the attack animation
     {
 
         if (Mathf.Abs(MoveInput.x) > .1f)
