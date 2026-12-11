@@ -3,11 +3,20 @@ using UnityEngine;
 public class Magic : MonoBehaviour
 {
     public PlayerMovement player;
+
+    [Header("Teleport Variables")]
     public float spellRange;
     public float spellCooldown;
     public LayerMask obstacleLayer;
 
     public float playerRadius = 1.5f;
+
+    [Header("GravWell Variables")]
+    public GameObject gravWellPrefab;
+    public int damage;
+    public float damageRadius = 5;
+    public LayerMask emenyLayer;
+
     public bool CanCast => Time.time >= nextCastTime;
     public float nextCastTime;
 
@@ -20,12 +29,18 @@ public class Magic : MonoBehaviour
 
     private void CastSpell()
     {
-        Teleport();
+        //Teleport();
+        GravWell();
     }
 
 
     private void Teleport()
     {
+        if (!CanCast)
+        {
+            return;
+        }
+
         Vector2 direction = new Vector2(player.facingDirection, 0);
         Vector2 targetpostioion = (Vector2)player.transform.position + direction * spellRange;
 
@@ -45,6 +60,30 @@ public class Magic : MonoBehaviour
         }
 
         player.transform.position = targetpostioion;
+        nextCastTime = Time.time + spellCooldown;
+    }
+
+    private void GravWell()
+    {
+        if (!CanCast)
+        {
+            return;
+        }
+        Collider2D[] enemies = Physics2D.OverlapCircleAll(player.transform.position, damageRadius, emenyLayer);
+
+        foreach(Collider2D enemy in enemies)
+        {
+            CHealth health = enemy.GetComponent<CHealth>();
+            if(health != null)
+            {
+                health.ChangeHealth(-damage,player.transform.position);
+            }
+            if(gravWellPrefab != null)
+            {
+                GameObject newFX = Instantiate(gravWellPrefab, enemy.transform.position, Quaternion.identity);
+                Destroy(newFX, 2);
+            }
+        }
         nextCastTime = Time.time + spellCooldown;
     }
 
