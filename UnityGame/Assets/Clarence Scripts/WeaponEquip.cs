@@ -7,16 +7,22 @@ public class WeaponEquip : MonoBehaviour
     // Reference to the player's weapon inventory.
     [SerializeField] private WeaponInventory weaponInventory;
 
-    // The sword displayed in the player's hand.
+    // Reference to the original equipped weapon sprite.
     [SerializeField] private GameObject equippedSword;
 
-    // Tracks whether the sword is equipped.
+    // Tracks whether the Demon Wand is equipped.
     private bool isEquipped = false;
+
+    // Allows the Combat script to check if the wand is equipped.
+    public bool IsEquipped => isEquipped;
 
     private void Start()
     {
-        // Hide the sword when the game begins.
-        equippedSword.SetActive(false);
+        // Keep the weapon sprite hidden.
+        if (equippedSword != null)
+        {
+            equippedSword.SetActive(false);
+        }
     }
 
     private void Update()
@@ -25,22 +31,20 @@ public class WeaponEquip : MonoBehaviour
         if (Keyboard.current != null &&
             Keyboard.current.eKey.wasPressedThisFrame)
         {
-            // Only allow equipping if the sword was collected.
-            if (weaponInventory.HasWeapon("Sword"))
+            // Only allow equipping if the Demon Wand was collected.
+            if (weaponInventory.HasWeapon("Demon Wand"))
             {
                 // Switch between equipped and unequipped.
                 isEquipped = !isEquipped;
 
-                // Show or hide the sword.
-                equippedSword.SetActive(isEquipped);
-
+                // Display the current equipped status.
                 Debug.Log(isEquipped
-                    ? "Sword equipped!"
-                    : "Sword unequipped!");
+                    ? "Demon Wand equipped!"
+                    : "Demon Wand unequipped!");
             }
             else
             {
-                Debug.Log("You must collect the sword first!");
+                Debug.Log("You must collect the Demon Wand first!");
             }
         }
     }

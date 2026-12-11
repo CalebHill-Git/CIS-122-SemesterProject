@@ -24,11 +24,11 @@ public class PlayerIdleState : PlayerState
             JumpPressed = false;
             player.ChangeState(player.jumpState);
         }
-        else if(Mathf.Abs(MoveInput.x) > .1f)
+        else if (Mathf.Abs(MoveInput.x) > .1f)
         {
             player.ChangeState(player.moveState);
         }
-        else if(MoveInput.y < -.1f)
+        else if (MoveInput.y < -.1f)
         {
             player.ChangeState(player.crouchState);
         }
