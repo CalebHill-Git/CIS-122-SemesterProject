@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerIdleState : PlayerState
+public class PlayerIdleState : PlayerState          //made by Caleb Hill
 {
 
     public PlayerIdleState(PlayerMovement player) : base(player) { }
@@ -10,7 +10,7 @@ public class PlayerIdleState : PlayerState
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
     }
 
-    public override void Update()
+    public override void Update()                      //everything generally goes back to idle or walking so these are conditions that activate other states
     {
         base.Update();
 

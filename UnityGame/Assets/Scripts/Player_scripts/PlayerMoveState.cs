@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerMoveState : PlayerState
+public class PlayerMoveState : PlayerState             //made by Caleb Hill
 {
     public PlayerMoveState(PlayerMovement player) : base(player) { }
 
@@ -14,7 +14,7 @@ public class PlayerMoveState : PlayerState
     public override void Update()
     {
         base.Update();
-        if (SpellcastPressed && magic.CanCast)
+        if (SpellcastPressed && magic.CanCast)                //everything generally goes back to idle or walking so these are conditions that activate other states
         {
             player.ChangeState(player.spellcastState);
         }
@@ -38,7 +38,7 @@ public class PlayerMoveState : PlayerState
 
     }
 
-    public override void FixedUpdate()
+    public override void FixedUpdate()                      // makes the player move in a direction
     {
         base.FixedUpdate();
 

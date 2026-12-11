@@ -3,10 +3,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour       // made by Caleb Hill
 {
     public PlayerState currentState;
-    public PlayerIdleState idleState;
+    public PlayerIdleState idleState;                           //references to the different states
     public PlayerJumpState jumpState;
     public PlayerMoveState moveState;
     public PlayerCrouchState crouchState;
@@ -22,13 +22,13 @@ public class PlayerMovement : MonoBehaviour
 
 
     [Header("components")]
-    public Rigidbody2D rb;                                                //defines the rigidbody
+    public Rigidbody2D rb;                                           //player components
     public PlayerInput playerInput;
     public Animator anim;
     public CapsuleCollider2D playerCollider;
 
-    //Inputs
-    public Vector2 moveInput;
+                                                            //Inputs
+    public Vector2 moveInput;                                       
     public bool jumpPressed;
     public bool jumpReleased;
     public bool attackPressed;
@@ -47,7 +47,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Ground Check")]
     public Transform groundCheck;
-    public float groundCheckRadius;
+    public float groundCheckRadius;     
     public LayerMask groundLayer;
     public bool isGrounded;
 
@@ -76,7 +76,7 @@ public class PlayerMovement : MonoBehaviour
     {
         idleState = new PlayerIdleState(this);
         jumpState = new PlayerJumpState(this);
-        moveState = new PlayerMoveState(this);
+        moveState = new PlayerMoveState(this);                  //initializes every state
         crouchState = new PlayerCrouchState(this);
         damagedState = new PlayerDamagedState(this);
         deathState = new PlayerDeathState(this);
@@ -91,16 +91,15 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()                                         //constantly invokes the functions in here
     {
-        currentState.Update();
-
+        currentState.Update();                          //always checking if the state needs to change and does the coresponding animation
         HandleAnimations();
 
         if (!isSliding)
-            Flip();                                             //constantly invokes the flip function to have sprite direction work
+            Flip();                                  //constantly invokes the flip function to have sprite direction work as soon as the input is pressed
 
 
     }
-    void FixedUpdate()                                    //aacuaully handles the movement
+    void FixedUpdate()                                  
     {
         currentState.FixedUpdate();
 
@@ -125,7 +124,7 @@ public class PlayerMovement : MonoBehaviour
     }
     public void SetColliderSlide()
     {
-        playerCollider.size = new Vector2(playerCollider.size.x, slideHeight);
+        playerCollider.size = new Vector2(playerCollider.size.x, slideHeight);           //shorter collider so you can fit where you need to slide
         playerCollider.offset = slideOffset;
     }
 
@@ -192,7 +191,7 @@ public class PlayerMovement : MonoBehaviour
     {
         attackPressed = value.isPressed;
 
-    }
+    }                               //input references
 
     public void OnSpellcast(InputValue value)
     {

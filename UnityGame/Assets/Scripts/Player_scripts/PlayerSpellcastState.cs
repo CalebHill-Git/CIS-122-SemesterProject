@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerSpellcastState : PlayerState
+public class PlayerSpellcastState : PlayerState          //made by Caleb Hill
 {
     public PlayerSpellcastState(PlayerMovement player) : base(player) { }
 
@@ -11,7 +11,7 @@ public class PlayerSpellcastState : PlayerState
         anim.SetBool("isCasting", true);
     }
 
-    public override void AnimationFinished()
+    public override void AnimationFinished()        //plays the spellcasting animation once and the animation activates the specific spell effects
     {
         base.AnimationFinished();
 

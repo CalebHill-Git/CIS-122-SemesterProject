@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Combat : MonoBehaviour
+public class Combat : MonoBehaviour    //made by Caleb Hill and Clarence Peah
 {
     [Header("Attack Settings")]
     public int damage;
