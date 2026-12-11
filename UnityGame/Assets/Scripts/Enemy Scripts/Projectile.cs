@@ -1,3 +1,4 @@
+//written by Chase Pangburn
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
@@ -30,7 +31,7 @@ public class Projectile : MonoBehaviour
             return;
         }
 
-        CHealth health = collision.GetComponent<CHealth>();
+        CHealth health = collision.GetComponentInChildren<CHealth>();
 
         if (health)
         {

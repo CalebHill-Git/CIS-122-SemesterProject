@@ -1,3 +1,4 @@
+//written by Chase Pangburn
 using UnityEngine;
 
 public class Enemy_Damage : MonoBehaviour
@@ -36,11 +37,11 @@ public class Enemy_Damage : MonoBehaviour
     }
 
 
-    void HandleDeath()
+    void HandleDeath(Vector2 sourcePosition)
     {
         if(deathParts.Length == 0)
         {
-            enemy.Anim.Play("death");
+            enemy.Anim.Play("Death");
             Destroy(gameObject, 1f);
             return;
         }

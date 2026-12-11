@@ -1,3 +1,4 @@
+//written by Chase Pangburn
 using System.Numerics;
 using UnityEngine;
 
@@ -49,6 +50,13 @@ public class Enemy_Senses : MonoBehaviour
         {
             return null;
         }
+
+        PlayerMovement player = hit.GetComponent<PlayerMovement>();
+        if(player.currentState == player.deathState)
+        {
+            return null;
+        }
+
         return hit.transform;
     }
 

@@ -9,12 +9,14 @@ public class PlayerMovement : MonoBehaviour
     public PlayerJumpState jumpState;
     public PlayerMoveState moveState;
     public PlayerCrouchState crouchState;
+    public PlayerDamagedState damagedState;
+    public PlayerDeathState deathState;
     public PlayerSlideState slideState;
     public PlayerAttackState attackState;
 
     [Header("core Components")]
     public Combat combat;
-
+    public Damage damage;
 
     [Header("components")]
     public Rigidbody2D rb;                                                //defines the rigidbody
@@ -72,6 +74,8 @@ public class PlayerMovement : MonoBehaviour
         jumpState = new PlayerJumpState(this);
         moveState = new PlayerMoveState(this);
         crouchState = new PlayerCrouchState(this);
+        damagedState = new PlayerDamagedState(this);
+        deathState = new PlayerDeathState(this);
         slideState = new PlayerSlideState(this);
         attackState = new PlayerAttackState(this);
     }
@@ -158,6 +162,10 @@ public class PlayerMovement : MonoBehaviour
 
     void Flip()                                                     //function that makes the player sprite face the direction of movement
     {
+        if(currentState == deathState)
+        {
+            return;
+        }
         if (moveInput.x > 0.1f)
         {
             facingDirection = 1;
