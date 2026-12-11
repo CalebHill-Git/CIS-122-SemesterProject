@@ -11,9 +11,11 @@ public class PlayerMovement : MonoBehaviour
     public PlayerCrouchState crouchState;
     public PlayerSlideState slideState;
     public PlayerAttackState attackState;
+    public PlayerSpellcastState spellcastState;
 
     [Header("core Components")]
     public Combat combat;
+    public Magic magic;
 
 
     [Header("components")]
@@ -27,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
     public bool jumpPressed;
     public bool jumpReleased;
     public bool attackPressed;
+    public bool spellcastPressed;
 
 
     [Header("movement variables")]
@@ -74,6 +77,7 @@ public class PlayerMovement : MonoBehaviour
         crouchState = new PlayerCrouchState(this);
         slideState = new PlayerSlideState(this);
         attackState = new PlayerAttackState(this);
+        spellcastState = new PlayerSpellcastState(this);
     }
     private void Start()
     {
@@ -169,9 +173,9 @@ public class PlayerMovement : MonoBehaviour
         transform.localScale = new Vector3(facingDirection, 1, 1);
     }
 
-    public void AttackAnimationFinished()
+    public void AnimationFinished()
     {
-        currentState.AttackAnimationFinished();
+        currentState.AnimationFinished();
     }
 
 
@@ -181,6 +185,11 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
+    public void OnSpellcast(InputValue value)
+    {
+        spellcastPressed = value.isPressed;
+
+    }
 
     public void OnMove(InputValue value)                 //changes the value of moveinput based on the inputs in move
     {

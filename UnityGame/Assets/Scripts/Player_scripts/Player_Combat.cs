@@ -15,9 +15,9 @@ public class Combat : MonoBehaviour
     public bool canAttack => Time.time >= nextAttackTime;
     private float nextAttackTime;
 
-    public void AttackAnimationFInished()
+    public void AnimationFinished()
     {
-        player.AttackAnimationFinished();
+        player.AnimationFinished();
     }
 
     public void Attack()
