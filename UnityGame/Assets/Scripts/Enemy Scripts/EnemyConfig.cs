@@ -1,3 +1,4 @@
+//written by Chase Pangburn
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Enemy/Enemy Config")]

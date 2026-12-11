@@ -30,7 +30,7 @@ public class DummyScript : MonoBehaviour
         anim.SetTrigger("isDamaged");
     }
 
-    void HandleDeath()
+    void HandleDeath(Vector2 sourcePosition)
     {
         foreach(GameObject prefab in deathParts)
         {

@@ -1,3 +1,4 @@
+//written by Chase Pangburn
 using UnityEngine;
 
 public class Enemy_Combat : MonoBehaviour
@@ -32,7 +33,7 @@ public class Enemy_Combat : MonoBehaviour
         {
             return;
         }
-        CHealth health = hit.GetComponent<CHealth>();
+        CHealth health = hit.GetComponentInChildren<CHealth>();
         if(health != null)
         {
             health.ChangeHealth(-config.meleeDamage, transform.position);

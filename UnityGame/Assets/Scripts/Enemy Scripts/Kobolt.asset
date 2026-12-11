@@ -37,4 +37,4 @@ MonoBehaviour:
   projectileSpeed: 0
   projectileLifetime: 0
   knockbackDuration: 0.2
-  knockbackForce: 30
+  knockbackForce: 15

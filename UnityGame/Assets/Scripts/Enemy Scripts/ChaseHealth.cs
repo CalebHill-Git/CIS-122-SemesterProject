@@ -1,10 +1,11 @@
+//written by Chase Pangburn
 using System;
 using UnityEngine;
 
 public class CHealth : MonoBehaviour
 {
     public event Action<Vector2> OnDamaged;
-    public event Action OnDeath;
+    public event Action<Vector2> OnDeath;
 
 
     public int health;
@@ -26,7 +27,7 @@ public class CHealth : MonoBehaviour
         }
         else if(health<= 0)
         {
-            OnDeath?.Invoke();
+            OnDeath?.Invoke(sourcePosition);
         }
         else if(amount < 0)
         {

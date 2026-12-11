@@ -4,7 +4,7 @@ public class Combat : MonoBehaviour
 {
     [Header("Attack Settings")]
     public int damage;
-    public float attackRadius = .5f;
+    public float attackRadius = 1f;
     public float attackCooldown;
     public Transform attackPoint;
     public LayerMask enemyLayer;
