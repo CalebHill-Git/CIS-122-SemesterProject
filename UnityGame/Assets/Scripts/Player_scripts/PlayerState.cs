@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class PlayerState 
+public abstract class PlayerState
 {
     protected PlayerMovement player;
     protected Animator anim;
@@ -14,7 +14,7 @@ public abstract class PlayerState
     protected bool AttackPressed => player.attackPressed;
     protected bool SpellcastPressed => player.spellcastPressed;
 
-    public PlayerState (PlayerMovement player)
+    public PlayerState(PlayerMovement player)
     {
         this.player = player;
         this.anim = player.anim;
@@ -23,10 +23,8 @@ public abstract class PlayerState
         magic = player.magic;
     }
 
-
     public virtual void Enter() { }
     public virtual void Exit() { }
-
     public virtual void Update() { }
     public virtual void FixedUpdate() { }
     public virtual void AnimationFinished() { }

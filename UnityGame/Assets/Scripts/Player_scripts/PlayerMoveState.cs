@@ -26,12 +26,12 @@ public class PlayerMoveState : PlayerState
         {
             player.ChangeState(player.jumpState);
         }
-        else if((Mathf.Abs(MoveInput.x) < .1f))
+        else if ((Mathf.Abs(MoveInput.x) < .1f))
         {
             player.ChangeState(player.idleState);
         }
 
-        else if(player.isGrounded && Mathf.Abs(MoveInput.x) > .1f && MoveInput.y < -.1f)
+        else if (player.isGrounded && Mathf.Abs(MoveInput.x) > .1f && MoveInput.y < -.1f)
         {
             player.ChangeState(player.slideState);
         }
@@ -53,3 +53,4 @@ public class PlayerMoveState : PlayerState
     }
 
 }
+
