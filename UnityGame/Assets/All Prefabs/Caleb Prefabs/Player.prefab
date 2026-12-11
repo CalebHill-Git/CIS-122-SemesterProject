@@ -190,7 +190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f2a135b2892874babd4325463fc08b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_Combat
-  damage: 2
+  damage: 5
   attackRadius: 0.5
   attackCooldown: 0.7
   attackPoint: {fileID: 4099111170059533954}

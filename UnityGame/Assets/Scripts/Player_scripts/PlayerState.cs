@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class PlayerState 
+public abstract class PlayerState
 {
     protected PlayerMovement player;
     protected Animator anim;
@@ -13,7 +13,7 @@ public abstract class PlayerState
     protected Vector2 MoveInput => player.moveInput; //for player movement
     protected bool AttackPressed => player.attackPressed;
 
-    public PlayerState (PlayerMovement player)
+    public PlayerState(PlayerMovement player)
     {
         this.player = player;
         this.anim = player.anim;
@@ -22,10 +22,8 @@ public abstract class PlayerState
         damage = player.damage;
     }
 
-
     public virtual void Enter() { }
     public virtual void Exit() { }
-
     public virtual void Update() { }
     public virtual void FixedUpdate() { }
     public virtual void AttackAnimationFinished() { }

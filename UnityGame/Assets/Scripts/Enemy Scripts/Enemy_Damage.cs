@@ -39,14 +39,22 @@ public class Enemy_Damage : MonoBehaviour
 
     void HandleDeath(Vector2 sourcePosition)
     {
-        if(deathParts.Length == 0)
+        if (deathParts.Length == 0)
         {
-            enemy.Anim.Play("Death");
-            Destroy(gameObject, 1f);
+            if (enemy.Anim.HasState(0, Animator.StringToHash("Base Layer.Death")))
+            {
+                enemy.Anim.Play("Base Layer.Death", 0);
+                Destroy(gameObject, 1f);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+
             return;
         }
 
-        foreach(GameObject prefab in deathParts)
+        foreach (GameObject prefab in deathParts)
         {
             Quaternion rotation = Quaternion.Euler(0, 0, Random.Range(0.5f, 1f)).normalized;
             GameObject part = Instantiate(prefab, transform.position, rotation);

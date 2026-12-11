@@ -1,4 +1,5 @@
 
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -93,18 +94,18 @@ public class PlayerMovement : MonoBehaviour
         if (!isSliding)
             Flip();                                             //constantly invokes the flip function to have sprite direction work
 
- 
+
     }
     void FixedUpdate()                                    //aacuaully handles the movement
     {
         currentState.FixedUpdate();
 
         GroundCheck();                                      //checks for the ground to see if jumping is valid yet
- 
+
     }
     public void ChangeState(PlayerState newState)
     {
-        if(currentState != null)
+        if (currentState != null)
             currentState.Exit();
 
         currentState = newState;
@@ -126,7 +127,7 @@ public class PlayerMovement : MonoBehaviour
 
     void HandleAnimations()
     {
-    
+
         anim.SetBool("isGrounded", isGrounded);
         anim.SetFloat("yVelocity", rb.linearVelocity.y);
 
@@ -194,7 +195,7 @@ public class PlayerMovement : MonoBehaviour
     {
         moveInput = value.Get<Vector2>();
     }
-    public void OnJump(InputValue value)                
+    public void OnJump(InputValue value)
     {
         if (value.isPressed)
         {
@@ -215,6 +216,7 @@ public class PlayerMovement : MonoBehaviour
         Gizmos.DrawWireSphere(headCheck.position, headCheckRadius);
     }
 }
+
 
 
 
